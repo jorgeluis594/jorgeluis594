@@ -1,43 +1,90 @@
-<img src="assets/p100.png" width="100%" alt="P100 index. Jorge Luis Gonzalez Ccallo, full-stack engineer from Peru, open to full-time roles. I ship SaaS products end to end, built by my own AI-agent software factory. Index: 200 Yoyos, 300 the factory, 302 cost per feature, 400 Kogoz.">
+# Jorge Luis Gonzalez Ccallo
 
-**[Yoyos](#yoyos) · [The factory](#factory) · [Cost per feature](#cost) · [Kogoz](#kogoz) · [LinkedIn](https://www.linkedin.com/in/jorge-luis-gonzalez-ccallo/)**
+Full-stack engineer from Peru. I build SaaS products end to end, from product definition to production, with an AI-agent software factory I designed and measure. Freelancing today, **open to full-time roles**.
 
-<a name="yoyos"></a>
-<img src="assets/p200.png" width="100%" alt="P200 Yoyos. Sales system for social sellers. Live.">
+[LinkedIn](https://www.linkedin.com/in/jorge-luis-gonzalez-ccallo/) · [Yoyos](#yoyos) · [The software factory](#the-software-factory-behind-yoyos) · [Kogoz](#kogoz)
 
-<a href="https://github.com/jorgeluis594/yoyos"><img src="assets/p201.png" width="100%" alt="P201 Orders: the Yoyos web app's sales list in the Kira Store demo store, with payment and delivery status per order."></a>
+## Yoyos
 
-Small businesses in Peru sell on TikTok lives and Instagram, then close every sale by hand in WhatsApp. **[Yoyos](https://landing.yoyos.lat) turns that chat into an order**: the buyer sends a photo, Yoyos recognizes the product and builds the order, the buyer picks delivery and pays with Yape or Plin on a checkout link, and the seller prints shipping labels and issues the SUNAT invoice. Web app and Android app.
+**Sales system for businesses that sell on social media** · [yoyos.lat](https://landing.yoyos.lat) · [repo](https://github.com/jorgeluis594/yoyos) · live in production
 
-I built it alone — 3,700+ commits since September 2026 — and I also run its content, marketing and sales:
+<img src="assets/yoyos-orders.png" alt="Yoyos web app: the sales list of the Kira Store demo store, with payment and delivery status per order" width="100%">
 
-- **Photo → product:** QR labels, then visual search over product-photo embeddings (pgvector) and a vision model with confidence thresholds, measured with an eval suite.
-- **Chat → order:** an LLM reader applies every WhatsApp message to the chat's open order, designed for zero silent wrong changes.
-- **WhatsApp on the phone:** a Go library on whatsmeow bound into the Expo app with gomobile.
-- **Automatic payment confirmation:** a native Android module reads Yape and Plin notifications and matches them to orders.
-- **Multi-tenant:** PostgreSQL row-level security through Prisma, jobs on pg-boss, and an MCP server with OAuth for ChatGPT and Claude.
+Small businesses in Peru sell on TikTok lives and Instagram, then close every sale by hand in WhatsApp. **Yoyos turns that chat into an order**: the buyer sends a photo, Yoyos recognizes the product and builds the order, the buyer picks delivery and pays with Yape or Plin on a checkout link, and the seller prints shipping labels and issues the SUNAT invoice. Web app and Android app.
 
-<a name="factory"></a>
-<img src="assets/p300.png" width="100%" alt="P300 Factory. Agents write the code; I validate it.">
+I built it alone — 3,700+ commits since September 2026 — and I also run its content, marketing and sales.
 
-Yoyos is written by a software factory of AI coding agents that I designed, so my time goes to the product and to selling it. Every step has an author and a separate reviewer; here is how I keep the agents from shipping mistakes:
+| | How it works |
+|---|---|
+| **Photo → product** | QR labels, then visual search over product-photo embeddings (pgvector) and a vision model with confidence thresholds, measured with an eval suite |
+| **Chat → order** | An LLM reader applies every WhatsApp message to the chat's open order, designed for zero silent wrong changes |
+| **WhatsApp on the phone** | A Go library on whatsmeow bound into the Expo app with gomobile |
+| **Payment confirmation** | A native Android module reads Yape and Plin notifications and matches them to orders |
+| **Multi-tenant** | PostgreSQL row-level security through Prisma, jobs on pg-boss, an MCP server with OAuth for ChatGPT and Claude |
 
-- **System-level validation.** A coordinator that never codes checks every output before the flow continues: a change map of what changes and what stays the same, consistency with the shared project memory and docs, completeness against the task, then a verdict. Anything unclear goes back to its author.
+`TypeScript` `React Router` `Express` `Expo / React Native` `Go` `PostgreSQL + pgvector` `Prisma` `pg-boss`
+
+## The software factory behind Yoyos
+
+Yoyos is written by a software factory of AI coding agents that I designed, so my time goes to the product and to selling it. Every step has an author and a separate reviewer, and a rejection goes back to the same author.
+
+```mermaid
+flowchart TD
+    task["Todoist task"] --> coord["Coordinator in Orca<br/>never codes: dispatches, validates every output, merges"]
+    coord --> s1
+    subgraph s1 ["1 · Product"]
+        pw["Product writer · Opus"] <--> prv["Product reviewer · Opus"]
+    end
+    s1 --> s2
+    subgraph s2 ["2 · Architecture"]
+        aw["Architect · Opus"] <--> dr["Design reviewer · Opus"]
+    end
+    s2 --> s3
+    subgraph s3 ["3 · Each task, in parallel worktrees"]
+        im["Implementer · Sonnet"] <--> cr["Code reviewer · Opus"]
+    end
+    s3 --> s4
+    subgraph s4 ["4 · Whole branch"]
+        fw["Fix workers · Sonnet"] <--> ver["Final verifier<br/>CI, E2E, screenshots"]
+    end
+    s4 --> s5
+    subgraph s5 ["5 · Final pull request"]
+        cf["CI fixer · Sonnet"] <--> ci["GitHub CI"]
+    end
+    s5 -->|all checks green| me["I confirm the decisions and merge"]
+    coord -.->|3 rounds without approval| me
+```
+
+How I keep the agents from shipping mistakes:
+
+- **System-level validation.** The coordinator checks every output before the flow continues: a change map of what changes and what stays the same, consistency with the shared project memory ([happy-memory](https://github.com/jorgeluis594/happy-memory)) and docs, completeness against the task, then a verdict.
 - **Review where the risk is.** Money, concurrency, permissions, migrations and integrations get a dedicated code reviewer that returns a fix plan per blocker; contained work goes through one agent and the final verification.
 - **Checks, not reports.** CI, integration and E2E tests decide, and I confirm the agents' decisions before merging.
 
-<img src="assets/p301.png" width="100%" alt="P301 How a task becomes a PR: a Todoist task goes to a coordinator in Orca. Stages, each with author and reviewer: product writer and product reviewer; architect and design reviewer; for each task in parallel worktrees, implementer and code reviewer; for the branch, fix workers and verifier (CI, E2E, screenshots); for the final PR, CI fixer and GitHub CI. All green, then I confirm and merge. A rejection goes back to the same author; three rounds escalate to me; agents share happy-memory.">
+### Cost per feature, measured
 
-<a name="cost"></a>
-<img src="assets/p302.png" width="100%" alt="P302 Cost per feature, measured: median feature from $50-90 to $40; reviewers per feature from $27 to $13; second review round from $4.2 to $0.7; coordinator context from 213K to 103K tokens; implementer context per step from 48K to 29K tokens. Formula: cost per feature = tasks × sessions × steps × tokens per step × price per token.">
+I price every feature as `tasks × sessions per task × steps per session × tokens per step × price per token`, measure it role by role, and cut what the numbers show.
 
-I measure the factory in money per feature, role by role, and cut what the numbers show. **[How I cut the cost of my software factory →](https://www.linkedin.com/pulse/c%C3%B3mo-baj%C3%A9-el-costo-de-mi-software-factory-jorge-luis-gonzalez-ccallo-of2uf/)**
+| | Before | After |
+|---|---:|---:|
+| Median feature | $50–90 | **$40** |
+| Reviewers per feature | $27 | **$13** |
+| Second review round | $4.2 | **$0.7** |
+| Coordinator context | 213K tokens | **103K tokens** |
+| Implementer context per step | 48K tokens | **29K tokens** |
 
-<a name="kogoz"></a>
-<img src="assets/p400.png" width="100%" alt="P400 Kogoz. POS and electronic invoicing, live.">
+Full write-up: [How I cut the cost of my software factory](https://www.linkedin.com/pulse/c%C3%B3mo-baj%C3%A9-el-costo-de-mi-software-factory-jorge-luis-gonzalez-ccallo-of2uf/) (Spanish).
 
-**[Lorito Killer](https://github.com/jorgeluis594/lorito-killer)**, in production as [Kogoz](https://kogoz.net): point of sale and electronic invoicing for retail and restaurants, with cash shifts, tables and kitchen stations, split payments and receipt printing. `Next.js` `PostgreSQL` `Prisma` `Redis`
+## Kogoz
 
-**Also:** [happy-memory](https://github.com/jorgeluis594/happy-memory), the shared memory of the factory's agents (Go) · [Happy Machine](https://github.com/jorgeluis594/happy-machine), an experiment in deterministic agent workflows · [rrss-image](https://github.com/jorgeluis594/rrss-image), the agent skills I use for Yoyos's marketing.
+**[Lorito Killer](https://github.com/jorgeluis594/lorito-killer)**, in production as [Kogoz](https://kogoz.net): point of sale and electronic invoicing for retail and restaurants, with cash shifts, tables and kitchen stations, split payments and receipt printing.
+
+`Next.js` `TypeScript` `PostgreSQL` `Prisma` `Redis`
+
+## Also
+
+- [happy-memory](https://github.com/jorgeluis594/happy-memory) — the shared memory of the factory's agents. `Go`
+- [Happy Machine](https://github.com/jorgeluis594/happy-machine) — an experiment in deterministic agent workflows. `TypeScript`
+- [rrss-image](https://github.com/jorgeluis594/rrss-image) — the agent skills I use for Yoyos's marketing.
 
 **Stack:** TypeScript · React · React Router · Next.js · Node.js · Expo / React Native · Go · PostgreSQL · Prisma · Redis · Docker

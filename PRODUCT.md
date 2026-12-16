@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-GitHub profile README: GitHub-flavored Markdown with a sanitized HTML subset (img, picture, a, p, table, br, align/width attributes). No CSS, no scripts. Every visual decision lives in committed image assets (SVG or PNG) in this repo; SVG renders as an image through GitHub's camo proxy (no web fonts, no external resources, CSS and SMIL animation inside the SVG work). Light and dark themes via `<picture>` with `prefers-color-scheme`.
+GitHub profile README: GitHub-flavored Markdown with a sanitized HTML subset (img, picture, a, p, table, br, align/width attributes). No CSS, no scripts. Visual structure comes from GitHub's native markdown (headings, tables, lists, Mermaid diagrams), which follows the visitor's light or dark theme.
 
 ## Users
 
@@ -35,6 +35,8 @@ A solo founder-engineer who has a SaaS in production (Yoyos) built by his own AI
 No price for Yoyos. Exclude backend-challenge and tm-dev-challenge (technical challenges). English copy. Contact: LinkedIn https://www.linkedin.com/in/jorge-luis-gonzalez-ccallo/. Yoyos imagery must be the web app (founder preference), demo store Kira Store data is fine to publish. Never claim anything not true.
 
 ## Brand Commitments
+
+Native GitHub style (2026-12-16): the founder rejected image plates mixed with markdown text (a teletext redesign) because images and GitHub text side by side look inconsistent. Use GitHub's own headings, tables, lists and Mermaid; images only for real product screens.
 
 Founder rejected: the previous generic banner (dark card, concentric circles, `</>` glyph) and a mobile marketing mockup as the Yoyos image. Wants images that truly represent the work, and asks when unsure what represents best.
 
