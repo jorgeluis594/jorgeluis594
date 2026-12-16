@@ -1,0 +1,9 @@
+build/readme-body.html
+build/preview.html
+build/measure.html
+build/probe.html
+build/plates.html
+build/shoot.cjs
+build/pw.cjs
+.impeccable/reference/*.webp
+.impeccable/reference/
