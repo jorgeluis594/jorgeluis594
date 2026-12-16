@@ -14,7 +14,7 @@ Sales system for Peruvian businesses that sell on TikTok and Instagram: the buye
 <summary><b>How it works</b></summary>
 <br>
 
-| | |
+| Part | How |
 |---|---|
 | **Photo → product** | QR labels, then pgvector visual search and a vision model, measured with evals |
 | **Chat → order** | An LLM reader applies each WhatsApp message to the open order |
@@ -56,9 +56,7 @@ flowchart LR
 
 ## More
 
-| | |
-|---|---|
-| **[Kogoz](https://kogoz.net)** | Point of sale and e-invoicing for retail and restaurants, live · [repo](https://github.com/jorgeluis594/lorito-killer) |
-| **[happy-memory](https://github.com/jorgeluis594/happy-memory)** | Shared memory for the factory's agents · Go |
-| **[rrss-image](https://github.com/jorgeluis594/rrss-image)** | Agent skills I use for Yoyos's marketing |
-| **[Happy Machine](https://github.com/jorgeluis594/happy-machine)** | Experiment in deterministic agent workflows |
+- **[Kogoz](https://kogoz.net)** — point of sale and e-invoicing for retail and restaurants, live · [repo](https://github.com/jorgeluis594/lorito-killer)
+- **[happy-memory](https://github.com/jorgeluis594/happy-memory)** — shared memory for the factory's agents · Go
+- **[rrss-image](https://github.com/jorgeluis594/rrss-image)** — agent skills I use for Yoyos's marketing
+- **[Happy Machine](https://github.com/jorgeluis594/happy-machine)** — experiment in deterministic agent workflows
