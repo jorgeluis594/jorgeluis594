@@ -2,7 +2,7 @@
 
 Full-stack engineer from Peru. I ship SaaS products end to end with an AI-agent software factory I built. **Open to full-time roles.**
 
-[LinkedIn](https://www.linkedin.com/in/jorge-luis-gonzalez-ccallo/) · [Yoyos](https://landing.yoyos.lat) · [Kogoz](https://kogoz.net)
+[LinkedIn](https://www.linkedin.com/in/jorge-luis-gonzalez-ccallo/) · [Yoyos](https://landing.yoyos.lat) · [AnimoVet](https://animovet.com) · [Kogoz](https://kogoz.net)
 
 ## Yoyos — WhatsApp chats become orders
 
@@ -56,7 +56,8 @@ flowchart LR
 
 ## More
 
+- **[AnimoVet](https://animovet.com)** — practice management for veterinary clinics, built for the agentic era: clinical records, front desk, follow-ups and inventory, live · [app](https://app.animovet.com)
 - **[Kogoz](https://kogoz.net)** — point of sale and e-invoicing for retail and restaurants, live · [repo](https://github.com/jorgeluis594/lorito-killer)
 - **[happy-memory](https://github.com/jorgeluis594/happy-memory)** — shared memory for the factory's agents · Go
-- **[rrss-image](https://github.com/jorgeluis594/rrss-image)** — agent skills I use for Yoyos's marketing
+- **[rrss-image](https://github.com/jorgeluis594/rrss-image)** — plugin that creates social-media content (product images and short videos); I use it for Yoyos
 - **[Happy Machine](https://github.com/jorgeluis594/happy-machine)** — experiment in deterministic agent workflows
